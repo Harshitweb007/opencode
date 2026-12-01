@@ -1,4 +1,3 @@
-
 class Solution {
 public:
     vector<int> spiralOrder(vector<vector<int>>& matrix) {
@@ -8,39 +7,35 @@ public:
         int n = matrix.size();
         int m = matrix[0].size();
 
-        int top = 0, bottom = n - 1;
-        int left = 0, right = m - 1;
+        int srow = 0, scol = 0;
+        int erow = n-1, ecol = m-1;
 
-        while(top <= bottom && left <= right) {
-
-            // 1. Left to Right
-            for(int i = left; i <= right; i++) {
-                ans.push_back(matrix[top][i]);
+       while(srow<=erow && scol<=ecol){
+            // Top: Left to Right
+            for(int j = scol; j <= ecol; j++) {
+                ans.push_back(matrix[srow][j]);
             }
-            top++;
-
-            // 2. Top to Bottom
-            for(int i = top; i <= bottom; i++) {
-                ans.push_back(matrix[i][right]);
+            for(int i=srow+1;i<=erow;i++){
+                ans.push_back(matrix[i][ecol]);
             }
-            right--;
-
-            // 3. Right to Left
-            if(top <= bottom) {
-                for(int i = right; i >= left; i--) {
-                    ans.push_back(matrix[bottom][i]);
+            for(int j=ecol-1;j>=scol;j--){
+                if(srow==erow){
+                    break;
                 }
-                bottom--;
+                ans.push_back(matrix[erow][j]);
             }
-
-            // 4. Bottom to Top
-            if(left <= right) {
-                for(int i = bottom; i >= top; i--) {
-                    ans.push_back(matrix[i][left]);
+            for(int i=erow-1;i>=srow+1;i--){
+                if(ecol==scol){
+                    break;
                 }
-                left++;
+                ans.push_back(matrix[i][scol]);
             }
-        }
+            srow++;
+            scol++;
+            erow--;
+            ecol--;
+       }
+            
 
         return ans;
     }
